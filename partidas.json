@@ -1,5 +1,101 @@
 [
  {
+  "id": "190129498012",
+  "titulo": "UniqueBattery x Elidioe",
+  "data": "2026.12.19",
+  "resultado": "1/2-1/2",
+  "cor": "b",
+  "stats": {
+   "imprecisao": 6,
+   "erro": 1,
+   "gafe": 3
+  }
+ },
+ {
+  "id": "190128724462",
+  "titulo": "zak47ronning x Elidioe",
+  "data": "2026.12.19",
+  "resultado": "0-1",
+  "cor": "b",
+  "stats": {
+   "imprecisao": 3,
+   "erro": 1,
+   "gafe": 5
+  }
+ },
+ {
+  "id": "190128459066",
+  "titulo": "Elidioe x dorraa67",
+  "data": "2026.12.19",
+  "resultado": "0-1",
+  "cor": "w",
+  "stats": {
+   "imprecisao": 3,
+   "erro": 0,
+   "gafe": 1
+  }
+ },
+ {
+  "id": "190128296978",
+  "titulo": "BrilliantSpoon6 x Elidioe",
+  "data": "2026.12.19",
+  "resultado": "0-1",
+  "cor": "b",
+  "stats": {
+   "imprecisao": 0,
+   "erro": 0,
+   "gafe": 0
+  }
+ },
+ {
+  "id": "190127408814",
+  "titulo": "Elidioe x chesse1337",
+  "data": "2026.12.19",
+  "resultado": "1-0",
+  "cor": "w",
+  "stats": {
+   "imprecisao": 0,
+   "erro": 0,
+   "gafe": 2
+  }
+ },
+ {
+  "id": "190126649006",
+  "titulo": "Elidioe x NEO_777777k",
+  "data": "2026.12.19",
+  "resultado": "0-1",
+  "cor": "w",
+  "stats": {
+   "imprecisao": 1,
+   "erro": 1,
+   "gafe": 3
+  }
+ },
+ {
+  "id": "190125776648",
+  "titulo": "Grich_old28 x Elidioe",
+  "data": "2026.12.19",
+  "resultado": "0-1",
+  "cor": "b",
+  "stats": {
+   "imprecisao": 0,
+   "erro": 0,
+   "gafe": 1
+  }
+ },
+ {
+  "id": "190100278484",
+  "titulo": "Dashnguala x Elidioe",
+  "data": "2026.12.19",
+  "resultado": "1-0",
+  "cor": "b",
+  "stats": {
+   "imprecisao": 0,
+   "erro": 1,
+   "gafe": 5
+  }
+ },
+ {
   "id": "3223568678",
   "titulo": "Elidioe x Steven-Adams-BOT",
   "data": "2026.12.19",
