@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Minhas partidas</title>
+<style>
+  :root { --bg:#262421; --card:#302e2b; --txt:#e8e6e3; --sub:#a09d99; --claro:#ebecd0; --escuro:#779556;
+          --gafe:#d63a3a; --erro:#e6802a; --imprecisao:#e0b630; --melhor:#3fa35a; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body { margin:0; background:var(--bg); color:var(--txt); font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
+  .wrap { max-width:560px; margin:0 auto; padding:10px; }
+  h1 { font-size:22px; margin:12px 4px; }
+  .item { display:block; background:var(--card); border-radius:12px; padding:14px; margin:10px 0; color:var(--txt); text-decoration:none; }
+  .item b { font-size:17px; } .item small { color:var(--sub); display:block; margin-top:4px; }
+  .sel { display:inline-block; font-weight:700; padding:1px 7px; border-radius:6px; color:#fff; font-size:13px; margin-right:4px; }
+  .s-gafe{background:var(--gafe)} .s-erro{background:var(--erro)} .s-imprecisao{background:var(--imprecisao);color:#222} .s-melhor{background:var(--melhor)}
+  .topo { display:flex; justify-content:space-between; align-items:center; font-size:15px; margin:4px 2px; }
+  .topo .nome { font-weight:700; } .topo .elo { color:var(--sub); font-weight:400; }
+  .area { display:flex; gap:6px; width:100%; }
+  .barra { width:16px; border-radius:4px; background:#403d39; position:relative; overflow:hidden; flex:none; }
+  .barra .bra { position:absolute; left:0; right:0; background:#f2f2f2; transition:height .25s; }
+  .barra span { position:absolute; left:0; right:0; text-align:center; font-size:9px; font-weight:700; }
+  .tab { position:relative; flex:1; aspect-ratio:1; display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); grid-template-rows:repeat(8,minmax(0,1fr)); min-width:0; border-radius:4px; overflow:hidden; touch-action:pan-y; }
+  .cs { position:relative; }
+  .cs img { position:absolute; inset:0; width:100%; height:100%; }
+  .cs .co { position:absolute; font-size:10px; font-weight:700; opacity:.8; }
+  .cs .rk { left:2px; top:1px; } .cs .fl { right:2px; bottom:0; }
+  .ult { position:absolute; inset:0; background:rgba(255,235,60,.45); }
+  .xq { position:absolute; inset:8%; border-radius:50%; background:radial-gradient(rgba(230,30,30,.9),rgba(230,30,30,0) 70%); }
+  .selo { position:absolute; width:42%; height:42%; right:-8%; top:-8%; border-radius:50%; color:#fff; font-weight:800; font-size:11px;
+          display:flex; align-items:center; justify-content:center; z-index:3; box-shadow:0 1px 3px #0008; }
+  svg.setas { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:2; }
+  .card { background:var(--card); border-radius:12px; padding:12px 14px; margin-top:10px; min-height:96px; }
+  .card .tit { font-weight:800; font-size:17px; margin-bottom:6px; }
+  .card p { margin:4px 0; line-height:1.4; font-size:15px; }
+  .card .bom { color:#7fd49a; }
+  .ctr { display:flex; gap:8px; margin-top:10px; }
+  .ctr button { flex:1; font-size:22px; padding:12px 0; border:0; border-radius:10px; background:#454240; color:var(--txt); }
+  .ctr button:active { background:#5a5652; }
+  .ctr button.pri { background:var(--melhor); }
+  .ctr button.sm { flex:.6; font-size:15px; }
+  #grafico { width:100%; height:80px; margin-top:10px; background:var(--card); border-radius:10px; display:block; }
+  .lista { max-height:260px; overflow-y:auto; background:var(--card); border-radius:12px; padding:8px; margin-top:10px; display:grid; grid-template-columns:36px 1fr 1fr; gap:2px 6px; font-size:14px; }
+  .lista .n { color:var(--sub); text-align:right; padding:4px 0; }
+  .lista .l { padding:4px 6px; border-radius:5px; cursor:pointer; }
+  .lista .l.at { background:#5a5652; }
+  .lista .l .ic { font-weight:800; margin-left:4px; }
+  .resumo { display:flex; gap:8px; margin:8px 2px; flex-wrap:wrap; font-size:14px; color:var(--sub); }
+  a.voltar { color:var(--sub); text-decoration:none; font-size:14px; }
+  .filtro { display:flex; gap:8px; align-items:center; margin-top:8px; font-size:14px; color:var(--sub); }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+const COR = {gafe:"#d63a3a", erro:"#e6802a", imprecisao:"#e0b630", melhor:"#3fa35a"};
+const ICONE = {gafe:"??", erro:"?", imprecisao:"?!", melhor:"★"};
+const NOME = {gafe:"Erro grave", erro:"Erro", imprecisao:"Imprecisão", melhor:"Melhor lance"};
+const app = document.getElementById("app");
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+async function rota() {
+  const [id, lance] = location.hash.slice(1).split("/");
+  if (id) { if (!J || J.id !== id) await abrir(id); if (lance) ir(+lance); return; }
+  J = null;
+  const lista = await (await fetch("partidas.json?" + Date.now())).json();
+  app.innerHTML = `<h1>♟️ Minhas partidas</h1>` + lista.map(p => `
+    <a class="item" href="#${esc(p.id)}"><b>${esc(p.titulo)}</b>
+    <small>${esc(p.data)} · ${esc(p.resultado)} · você de ${p.cor === "b" ? "pretas" : "brancas"}</small>
+    <small>${["gafe","erro","imprecisao"].map(t => `<span class="sel s-${t}">${ICONE[t]} ${p.stats[t]}</span>`).join("")}</small></a>`).join("");
+}
+
+function fenPecas(fen) {
+  const m = {}; const linhas = fen.split(" ")[0].split("/");
+  linhas.forEach((l, i) => { let f = 0; for (const c of l) { if (/\d/.test(c)) f += +c; else { m["abcdefgh"[f] + (8 - i)] = c; f++; } } });
+  return m;
+}
+function winpct(cp) { cp = Math.max(-1500, Math.min(1500, cp)); return 50 + 50 * (2 / (1 + Math.exp(-0.00368208 * cp)) - 1); }
+
+let J, pos = 0, flip = false, so = false;
+
+async function abrir(id) {
+  J = await (await fetch(`partidas/${id}.json`)).json();
+  flip = J.minha_cor === "b"; pos = 0;
+  const cima = flip ? [J.brancas, J.elo_b] : [J.pretas, J.elo_p], baixo = flip ? [J.pretas, J.elo_p] : [J.brancas, J.elo_b];
+  app.innerHTML = `
+    <a class="voltar" href="#">‹ todas as partidas</a>
+    <div class="resumo"><span>${esc(J.eco)} · ${esc(J.data)} · ${esc(J.resultado)}</span>
+      ${["gafe","erro","imprecisao"].map(t => `<span class="sel s-${t}">${ICONE[t]} ${J.stats[t]}</span>`).join("")}</div>
+    <div class="topo"><span class="nome">${esc(cima[0])} <span class="elo">(${esc(cima[1])})</span></span></div>
+    <div class="area"><div class="barra" id="barra"><div class="bra" id="bra"></div><span id="bv"></span></div><div class="tab" id="tab"></div></div>
+    <div class="topo"><span class="nome">${esc(baixo[0])} <span class="elo">(${esc(baixo[1])})</span></span><span id="ev"></span></div>
+    <div class="card" id="card"></div>
+    <div class="ctr">
+      <button class="sm" onclick="ir(0)">⏮</button><button onclick="ir(pos-1)">◀</button>
+      <button class="pri" onclick="ir(pos+1)">▶</button><button class="sm" onclick="pular()">⏭ erro</button></div>
+    <div class="filtro"><label><input type="checkbox" id="so" onchange="so=this.checked"> o botão ⏭ pula só para os meus erros</label></div>
+    <canvas id="grafico"></canvas>
+    <div class="lista" id="lista"></div>`;
+  document.getElementById("so").checked = so = true;
+  montarLista(); desenharGrafico(); render();
+  const tab = document.getElementById("tab"); let x0 = null;
+  tab.addEventListener("touchstart", e => x0 = e.touches[0].clientX, {passive:true});
+  tab.addEventListener("touchend", e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) ir(pos + (dx < 0 ? 1 : -1)); x0 = null; });
+  tab.addEventListener("click", e => { const r = tab.getBoundingClientRect(); ir(pos + (e.clientX - r.left > r.width / 2 ? 1 : -1)); });
+}
+
+function ir(p) { pos = Math.max(0, Math.min(J.lances.length, p)); render(); history.replaceState(null, "", `#${J.id}/${pos}`); }
+function pular() {
+  for (let p = pos + 1; p <= J.lances.length; p++) {
+    const l = J.lances[p - 1];
+    if (["gafe","erro","imprecisao"].includes(l.tipo) && (l.meu || (!so && l.tipo === "gafe"))) return ir(p);
+  }
+  ir(J.lances.length);
+}
+document.addEventListener("keydown", e => { if (!J) return; if (e.key === "ArrowRight") ir(pos + 1); if (e.key === "ArrowLeft") ir(pos - 1); });
+
+function sqXY(s) { let f = s.charCodeAt(0) - 97, r = +s[1] - 1; if (flip) { f = 7 - f; r = 7 - r; } return [f + .5, 7 - r + .5]; }
+function seta(a, b, cor) {
+  const [x1, y1] = sqXY(a), [x2, y2] = sqXY(b), ang = Math.atan2(y2 - y1, x2 - x1);
+  const xe = x2 - .32 * Math.cos(ang), ye = y2 - .32 * Math.sin(ang), w = .26;
+  const p = [[x2, y2], [xe + w * Math.sin(ang), ye - w * Math.cos(ang)], [xe - w * Math.sin(ang), ye + w * Math.cos(ang)]];
+  return `<line x1="${x1}" y1="${y1}" x2="${xe}" y2="${ye}" stroke="${cor}" stroke-width=".17" stroke-linecap="round" opacity=".85"/>
+          <polygon points="${p.map(q => q.join(",")).join(" ")}" fill="${cor}" opacity=".85"/>`;
+}
+
+function render() {
+  const l = pos ? J.lances[pos - 1] : null, prox = J.lances[pos];
+  const fen = l ? l.fen : "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
+  const pc = fenPecas(fen), tab = document.getElementById("tab");
+  const ult = l ? [l.uci.slice(0, 2), l.uci.slice(2, 4)] : [];
+  const vez = fen.split(" ")[1];
+  const xeque = l && /[+#]$/.test(l.san) ? Object.keys(pc).find(s => pc[s] === (vez === "w" ? "K" : "k")) : null;
+  let h = "";
+  for (let i = 0; i < 64; i++) {
+    let f = i % 8, r = 7 - Math.floor(i / 8); if (flip) { f = 7 - f; r = 7 - r; }
+    const s = "abcdefgh"[f] + (r + 1), claro = (f + r) % 2 === 1, p = pc[s];
+    h += `<div class="cs" style="background:var(--${claro ? "claro" : "escuro"})">`;
+    if (ult.includes(s)) h += `<div class="ult"></div>`;
+    if (s === xeque) h += `<div class="xq"></div>`;
+    if ((flip ? f === 7 : f === 0)) h += `<span class="co rk" style="color:var(--${claro ? "escuro" : "claro"})">${r + 1}</span>`;
+    if ((flip ? r === 7 : r === 0)) h += `<span class="co fl" style="color:var(--${claro ? "escuro" : "claro"})">${"abcdefgh"[f]}</span>`;
+    if (p) h += `<img src="pecas/${p === p.toUpperCase() ? "w" : "b"}${p.toUpperCase()}.svg" alt="">`;
+    if (l && s === ult[1] && ICONE[l.tipo] && (l.tipo !== "melhor" || l.meu))
+      h += `<div class="selo" style="background:${COR[l.tipo]}">${ICONE[l.tipo]}</div>`;
+    h += `</div>`;
+  }
+  // setas: no lance com erro mostra o certo (verde) a partir da posicao anterior
+  let svg = "";
+  if (l && ["gafe","erro","imprecisao"].includes(l.tipo) && l.melhor_uci) {
+    svg += seta(l.uci.slice(0, 2), l.uci.slice(2, 4), COR[l.tipo]) + seta(l.melhor_uci.slice(0, 2), l.melhor_uci.slice(2, 4), "#3fa35a");
+  }
+  tab.innerHTML = h + `<svg class="setas" viewBox="0 0 8 8">${svg}</svg>`;
+  // barra
+  const cp = l ? l.cp : J.cp0, ev = l ? l.eval : J.eval0, pb = winpct(cp);
+  const bra = document.getElementById("bra"), bv = document.getElementById("bv");
+  document.getElementById("barra").style.height = tab.offsetHeight + "px";
+  bra.style.height = pb + "%"; bra.style[flip ? "top" : "bottom"] = 0; bra.style[flip ? "bottom" : "top"] = "auto";
+  bv.textContent = ev.replace("+", ""); bv.style.color = cp >= 0 ? "#333" : "#eee";
+  bv.style.top = (cp >= 0) !== flip ? "auto" : "2px"; bv.style.bottom = (cp >= 0) !== flip ? "2px" : "auto";
+  document.getElementById("ev").textContent = "";
+  // card
+  const card = document.getElementById("card");
+  if (!l) card.innerHTML = `<div class="tit">Início</div><p>Toque em ▶ (ou no lado direito do tabuleiro) para avançar. Deslize para os lados também funciona.</p><p>⏭ <b>erro</b> pula direto para o seu próximo erro.</p>`;
+  else {
+    const n = Math.ceil(pos / 2), num = pos % 2 ? `${n}.` : `${n}...`;
+    const quem = l.meu ? "Você" : (J.minha_cor === "b" ? J.brancas : J.pretas);
+    let t = `<div class="tit">${num} ${esc(l.san)} <span style="color:var(--sub);font-weight:400;font-size:14px">· ${esc(quem)} · ${esc(l.eval)}</span></div>`;
+    if (ICONE[l.tipo] && l.tipo !== "melhor") {
+      t += `<p><span class="sel s-${l.tipo}">${ICONE[l.tipo]} ${NOME[l.tipo]}</span>${l.meu ? "" : " do adversário"}</p>`;
+      t += `<p>${esc(l.explica)}</p><p class="bom">➜ ${esc(l.meu ? l.explica_melhor : l.explica_melhor.replace("Melhor era", "O certo para ele era"))}</p>`;
+    } else if (l.tipo === "melhor" && l.meu) t += `<p><span class="sel s-melhor">★ Melhor lance</span> Foi o que o motor também jogaria.</p>`;
+    else t += `<p style="color:var(--sub)">Lance normal.</p>`;
+    card.innerHTML = t;
+  }
+  document.querySelectorAll(".lista .l").forEach(e => e.classList.toggle("at", +e.dataset.p === pos));
+  const at = document.querySelector(".lista .l.at"), li = document.getElementById("lista"); if (at) li.scrollTop = at.offsetTop - li.offsetTop - li.clientHeight / 2;
+  desenharGrafico();
+}
+
+function montarLista() {
+  let h = "";
+  J.lances.forEach((l, i) => {
+    if (i % 2 === 0) h += `<span class="n">${i / 2 + 1}.</span>`;
+    const ic = ICONE[l.tipo] && (l.tipo !== "melhor") ? `<span class="ic" style="color:${COR[l.tipo]}">${ICONE[l.tipo]}</span>` : "";
+    h += `<span class="l" data-p="${i + 1}" onclick="ir(${i + 1})">${esc(l.san)}${ic}</span>`;
+  });
+  document.getElementById("lista").innerHTML = h;
+}
+
+function desenharGrafico() {
+  const c = document.getElementById("grafico"), dpr = window.devicePixelRatio || 1;
+  c.width = c.clientWidth * dpr; c.height = c.clientHeight * dpr;
+  const g = c.getContext("2d"), W = c.width, H = c.height, N = J.lances.length;
+  const ys = [J.cp0, ...J.lances.map(l => l.cp)].map(cp => H * (1 - winpct(cp) / 100));
+  g.fillStyle = "#403d39"; g.fillRect(0, 0, W, H);
+  g.beginPath(); g.moveTo(0, H);
+  ys.forEach((y, i) => g.lineTo(i / N * W, y)); g.lineTo(W, H); g.closePath();
+  g.fillStyle = "#e8e6e3"; g.fill();
+  g.strokeStyle = "#888"; g.beginPath(); g.moveTo(0, H / 2); g.lineTo(W, H / 2); g.stroke();
+  J.lances.forEach((l, i) => { if (l.meu && ["gafe","erro"].includes(l.tipo)) { g.fillStyle = COR[l.tipo]; g.beginPath(); g.arc((i + 1) / N * W, ys[i + 1], 4 * dpr, 0, 7); g.fill(); } });
+  g.strokeStyle = "#3fa35a"; g.lineWidth = 2 * dpr; g.beginPath(); g.moveTo(pos / N * W, 0); g.lineTo(pos / N * W, H); g.stroke();
+  c.onclick = e => ir(Math.round((e.offsetX * dpr) / W * N));
+}
+
+window.addEventListener("hashchange", rota);
+rota();
+</script>
+</body>
+</html>
