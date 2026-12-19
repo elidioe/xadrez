@@ -2,10 +2,12 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="darkreader-lock">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>Minhas partidas</title>
 <style>
-  :root { --bg:#262421; --card:#302e2b; --txt:#e8e6e3; --sub:#a09d99; --claro:#ebecd0; --escuro:#779556;
+  :root { color-scheme:dark; --bg:#262421; --card:#302e2b; --txt:#e8e6e3; --sub:#a09d99; --claro:#ebecd0; --escuro:#779556;
           --gafe:#d63a3a; --erro:#e6802a; --imprecisao:#e0b630; --melhor:#3fa35a; }
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
   body { margin:0; background:var(--bg); color:var(--txt); font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
@@ -150,6 +152,8 @@ function render() {
   let svg = "";
   if (l && ["gafe","erro","imprecisao"].includes(l.tipo) && l.melhor_uci) {
     svg += seta(l.uci.slice(0, 2), l.uci.slice(2, 4), COR[l.tipo]) + seta(l.melhor_uci.slice(0, 2), l.melhor_uci.slice(2, 4), "#3fa35a");
+  } else if (l && l.meu && l.tipo !== "melhor" && l.melhor_uci && l.melhor_uci !== l.uci) {
+    svg += seta(l.melhor_uci.slice(0, 2), l.melhor_uci.slice(2, 4), "#3fa35a");  // lance bom, mas o motor preferia outro
   }
   tab.innerHTML = h + `<svg class="setas" viewBox="0 0 8 8">${svg}</svg>`;
   // barra
@@ -171,6 +175,8 @@ function render() {
       t += `<p><span class="sel s-${l.tipo}">${ICONE[l.tipo]} ${NOME[l.tipo]}</span>${l.meu ? "" : " do adversário"}</p>`;
       t += `<p>${esc(l.explica)}</p><p class="bom">➜ ${esc(l.meu ? l.explica_melhor : l.explica_melhor.replace("Melhor era", "O certo para ele era"))}</p>`;
     } else if (l.tipo === "melhor" && l.meu) t += `<p><span class="sel s-melhor">★ Melhor lance</span> Foi o que o motor também jogaria.</p>`;
+    else if (l.meu && l.melhor && l.melhor_uci !== l.uci)
+      t += `<p style="color:var(--sub)">Lance bom, perdeu pouco.</p><p class="bom">➜ O melhor era <b>${esc(l.melhor)}</b> (seta verde).</p>`;
     else t += `<p style="color:var(--sub)">Lance normal.</p>`;
     card.innerHTML = t;
   }
