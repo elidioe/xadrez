@@ -1,5 +1,125 @@
 [
  {
+  "id": "190279228172",
+  "titulo": "FascinatingRecall x Elidioe",
+  "data": "2026.12.20",
+  "resultado": "0-1",
+  "cor": "b",
+  "stats": {
+   "imprecisao": 5,
+   "erro": 5,
+   "gafe": 2
+  }
+ },
+ {
+  "id": "190278986826",
+  "titulo": "Elidioe x XxjairxX638",
+  "data": "2026.12.20",
+  "resultado": "1-0",
+  "cor": "w",
+  "stats": {
+   "imprecisao": 0,
+   "erro": 0,
+   "gafe": 0
+  }
+ },
+ {
+  "id": "190277849274",
+  "titulo": "Mr-kutas69 x Elidioe",
+  "data": "2026.12.20",
+  "resultado": "0-1",
+  "cor": "b",
+  "stats": {
+   "imprecisao": 0,
+   "erro": 1,
+   "gafe": 3
+  }
+ },
+ {
+  "id": "190276656798",
+  "titulo": "D87609 x Elidioe",
+  "data": "2026.12.20",
+  "resultado": "1-0",
+  "cor": "b",
+  "stats": {
+   "imprecisao": 1,
+   "erro": 2,
+   "gafe": 2
+  }
+ },
+ {
+  "id": "190275317412",
+  "titulo": "Elidioe x promottopawn",
+  "data": "2026.12.20",
+  "resultado": "1-0",
+  "cor": "w",
+  "stats": {
+   "imprecisao": 1,
+   "erro": 0,
+   "gafe": 0
+  }
+ },
+ {
+  "id": "190274274750",
+  "titulo": "Elidioe x alfilaldo2026",
+  "data": "2026.12.20",
+  "resultado": "1/2-1/2",
+  "cor": "w",
+  "stats": {
+   "imprecisao": 3,
+   "erro": 2,
+   "gafe": 2
+  }
+ },
+ {
+  "id": "190273353384",
+  "titulo": "Elidioe x Aziz_Ibodullayev",
+  "data": "2026.12.20",
+  "resultado": "0-1",
+  "cor": "w",
+  "stats": {
+   "imprecisao": 2,
+   "erro": 0,
+   "gafe": 2
+  }
+ },
+ {
+  "id": "190272309134",
+  "titulo": "Igikorc x Elidioe",
+  "data": "2026.12.20",
+  "resultado": "0-1",
+  "cor": "b",
+  "stats": {
+   "imprecisao": 1,
+   "erro": 1,
+   "gafe": 5
+  }
+ },
+ {
+  "id": "190271847064",
+  "titulo": "Matox_01 x Elidioe",
+  "data": "2026.12.20",
+  "resultado": "0-1",
+  "cor": "b",
+  "stats": {
+   "imprecisao": 1,
+   "erro": 0,
+   "gafe": 4
+  }
+ },
+ {
+  "id": "190265957078",
+  "titulo": "Serdar_Radres x Elidioe",
+  "data": "2026.12.20",
+  "resultado": "1-0",
+  "cor": "b",
+  "stats": {
+   "imprecisao": 2,
+   "erro": 2,
+   "gafe": 6
+  }
+ },
+ {
   "id": "190245006860",
   "titulo": "Elidioe x Nisqwie_5",
   "data": "2026.12.20",
@@ -93,54 +213,6 @@
    "imprecisao": 3,
    "erro": 0,
    "gafe": 1
-  }
- },
- {
-  "id": "190097133214",
-  "titulo": "NikusGob x Elidioe",
-  "data": "2026.12.19",
-  "resultado": "1/2-1/2",
-  "cor": "b",
-  "stats": {
-   "imprecisao": 0,
-   "erro": 0,
-   "gafe": 8
-  }
- },
- {
-  "id": "190096380050",
-  "titulo": "Matthew0702812 x Elidioe",
-  "data": "2026.12.19",
-  "resultado": "0-1",
-  "cor": "b",
-  "stats": {
-   "imprecisao": 0,
-   "erro": 0,
-   "gafe": 0
-  }
- },
- {
-  "id": "190099369360",
-  "titulo": "Elidioe x devanandaaji51",
-  "data": "2026.12.19",
-  "resultado": "0-1",
-  "cor": "w",
-  "stats": {
-   "imprecisao": 2,
-   "erro": 0,
-   "gafe": 7
-  }
- },
- {
-  "id": "190099114252",
-  "titulo": "Elidioe x lie0239174",
-  "data": "2026.12.19",
-  "resultado": "1-0",
-  "cor": "w",
-  "stats": {
-   "imprecisao": 1,
-   "erro": 0,
-   "gafe": 0
   }
  },
  {
@@ -240,6 +312,102 @@
   }
  },
  {
+  "id": "190099369360",
+  "titulo": "Elidioe x devanandaaji51",
+  "data": "2026.12.19",
+  "resultado": "0-1",
+  "cor": "w",
+  "stats": {
+   "imprecisao": 2,
+   "erro": 0,
+   "gafe": 7
+  }
+ },
+ {
+  "id": "190099114252",
+  "titulo": "Elidioe x lie0239174",
+  "data": "2026.12.19",
+  "resultado": "1-0",
+  "cor": "w",
+  "stats": {
+   "imprecisao": 1,
+   "erro": 0,
+   "gafe": 0
+  }
+ },
+ {
+  "id": "190097133214",
+  "titulo": "NikusGob x Elidioe",
+  "data": "2026.12.19",
+  "resultado": "1/2-1/2",
+  "cor": "b",
+  "stats": {
+   "imprecisao": 0,
+   "erro": 0,
+   "gafe": 8
+  }
+ },
+ {
+  "id": "190096380050",
+  "titulo": "Matthew0702812 x Elidioe",
+  "data": "2026.12.19",
+  "resultado": "0-1",
+  "cor": "b",
+  "stats": {
+   "imprecisao": 0,
+   "erro": 0,
+   "gafe": 0
+  }
+ },
+ {
+  "id": "190090993940",
+  "titulo": "Elidioe x jsmadethisaccount8971",
+  "data": "2026.12.19",
+  "resultado": "0-1",
+  "cor": "w",
+  "stats": {
+   "imprecisao": 1,
+   "erro": 1,
+   "gafe": 5
+  }
+ },
+ {
+  "id": "190090410534",
+  "titulo": "bravadoswrld x Elidioe",
+  "data": "2026.12.19",
+  "resultado": "1-0",
+  "cor": "b",
+  "stats": {
+   "imprecisao": 0,
+   "erro": 1,
+   "gafe": 8
+  }
+ },
+ {
+  "id": "190088796626",
+  "titulo": "Elidioe x villain_MicRon",
+  "data": "2026.12.19",
+  "resultado": "1-0",
+  "cor": "w",
+  "stats": {
+   "imprecisao": 1,
+   "erro": 1,
+   "gafe": 3
+  }
+ },
+ {
+  "id": "190083888694",
+  "titulo": "HedgeGambit x Elidioe",
+  "data": "2026.12.18",
+  "resultado": "1/2-1/2",
+  "cor": "b",
+  "stats": {
+   "imprecisao": 2,
+   "erro": 1,
+   "gafe": 4
+  }
+ },
+ {
   "id": "3223568678",
   "titulo": "Elidioe x Steven-Adams-BOT",
   "data": "2026.12.19",
@@ -333,54 +501,6 @@
    "imprecisao": 2,
    "erro": 0,
    "gafe": 1
-  }
- },
- {
-  "id": "190090993940",
-  "titulo": "Elidioe x jsmadethisaccount8971",
-  "data": "2026.12.19",
-  "resultado": "0-1",
-  "cor": "w",
-  "stats": {
-   "imprecisao": 1,
-   "erro": 1,
-   "gafe": 5
-  }
- },
- {
-  "id": "190090410534",
-  "titulo": "bravadoswrld x Elidioe",
-  "data": "2026.12.19",
-  "resultado": "1-0",
-  "cor": "b",
-  "stats": {
-   "imprecisao": 0,
-   "erro": 1,
-   "gafe": 8
-  }
- },
- {
-  "id": "190088796626",
-  "titulo": "Elidioe x villain_MicRon",
-  "data": "2026.12.19",
-  "resultado": "1-0",
-  "cor": "w",
-  "stats": {
-   "imprecisao": 1,
-   "erro": 1,
-   "gafe": 3
-  }
- },
- {
-  "id": "190083888694",
-  "titulo": "HedgeGambit x Elidioe",
-  "data": "2026.12.18",
-  "resultado": "1/2-1/2",
-  "cor": "b",
-  "stats": {
-   "imprecisao": 2,
-   "erro": 1,
-   "gafe": 4
   }
  }
 ]
