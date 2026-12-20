@@ -18,7 +18,7 @@
   .item small { color:var(--sub); display:block; margin-top:3px; }
   .st { font-size:22px; }
   .tab { position:relative; width:100%; aspect-ratio:1; display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); grid-template-rows:repeat(8,minmax(0,1fr)); border-radius:4px; overflow:hidden; user-select:none; }
-  .cs { position:relative; }
+  .cs { position:relative; cursor:pointer; touch-action:manipulation; }
   .cs img { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
   .cs .co { position:absolute; font-size:10px; font-weight:700; opacity:.8; }
   .cs .rk { left:2px; top:1px; } .cs .fl { right:2px; bottom:0; }
@@ -39,6 +39,7 @@
 <body>
 <div class="wrap" id="app"></div>
 <script>
+window.onerror = (m, f, l) => { const d = document.createElement("div"); d.className = "msg errado"; d.textContent = "Erro na página: " + m + " (linha " + l + ")"; document.body.prepend(d); };
 const app = document.getElementById("app");
 let LOTES = [], lote, idx, it, no, fen, sel = null, ult = null, trava = false;
 const prog = JSON.parse(localStorage.getItem("ex_prog") || "{}");
@@ -85,7 +86,7 @@ function desenha() {
     h += `</div>`;
   }
   t.innerHTML = h;
-  t.onclick = e => { const d = e.target.closest(".cs"); if (d) toque(d.dataset.s); };
+  t.querySelectorAll(".cs").forEach(d => d.onclick = () => toque(d.dataset.s));
 }
 function toque(s) {
   if (trava) return;
