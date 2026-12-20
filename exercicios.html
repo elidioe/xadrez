@@ -18,7 +18,9 @@
   .item small { color:var(--sub); display:block; margin-top:3px; }
   .st { font-size:22px; }
   .tab { position:relative; width:100%; aspect-ratio:1; display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); grid-template-rows:repeat(8,minmax(0,1fr)); border-radius:4px; overflow:hidden; user-select:none; }
-  .cs { position:relative; cursor:pointer; touch-action:manipulation; }
+  .cs { position:relative; cursor:pointer; }
+  .tab { touch-action:none; }
+  .fant { position:fixed; pointer-events:none; z-index:9; transform:translate(-50%,-60%); }
   .cs img { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
   .cs .co { position:absolute; font-size:10px; font-weight:700; opacity:.8; }
   .cs .rk { left:2px; top:1px; } .cs .fl { right:2px; bottom:0; }
@@ -86,9 +88,36 @@ function desenha() {
     h += `</div>`;
   }
   t.innerHTML = h;
-  t.querySelectorAll(".cs").forEach(d => d.onclick = () => toque(d.dataset.s));
+  t.onpointerdown = e => {
+    e.preventDefault(); if (trava) return;
+    const s = casa(e), g = grade(fen), p = g[s];
+    toque(s);
+    if (sel == s && p) {  // comecou a arrastar a propria peca
+      const r = t.getBoundingClientRect(), img = document.createElement("img");
+      img.src = `pecas/${p === p.toUpperCase() ? "w" : "b"}${p.toUpperCase()}.svg`; img.className = "fant";
+      img.style.width = img.style.height = r.width / 8 * 1.15 + "px"; img.style.left = e.clientX + "px"; img.style.top = e.clientY + "px";
+      document.body.appendChild(img); arr = { de: s, img };
+      try { t.setPointerCapture(e.pointerId); } catch (_) {}
+    }
+  };
+  t.onpointermove = e => { if (arr) { arr.img.style.left = e.clientX + "px"; arr.img.style.top = e.clientY + "px"; } };
+  t.onpointerup = t.onpointercancel = e => {
+    if (!arr) return;
+    const a = arr; arr = null; a.img.remove();
+    const s = casa(e);
+    if (s && s != a.de && e.type == "pointerup") toque(s);
+  };
+}
+let arr = null;
+function casa(e) {
+  const r = document.getElementById("tab").getBoundingClientRect();
+  const c = Math.floor((e.clientX - r.left) / r.width * 8), l = Math.floor((e.clientY - r.top) / r.height * 8);
+  if (c < 0 || c > 7 || l < 0 || l > 7) return null;
+  const flip = it.cor == "b", f = flip ? 7 - c : c, rk = flip ? l + 1 : 8 - l;
+  return "abcdefgh"[f] + rk;
 }
 function toque(s) {
+  if (!s) return;
   if (trava) return;
   const g = grade(fen), p = g[s], minha = p && (p === p.toUpperCase()) == (it.cor == "w");
   if (sel) {
