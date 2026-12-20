@@ -1,5 +1,29 @@
 [
  {
+  "id": "190282122390",
+  "titulo": "Elidioe x atatimpro",
+  "data": "2026.12.20",
+  "resultado": "0-1",
+  "cor": "w",
+  "stats": {
+   "imprecisao": 0,
+   "erro": 0,
+   "gafe": 7
+  }
+ },
+ {
+  "id": "190281540272",
+  "titulo": "Elidioe x Cinder_Six",
+  "data": "2026.12.20",
+  "resultado": "1-0",
+  "cor": "w",
+  "stats": {
+   "imprecisao": 1,
+   "erro": 0,
+   "gafe": 0
+  }
+ },
+ {
   "id": "190279228172",
   "titulo": "FascinatingRecall x Elidioe",
   "data": "2026.12.20",
@@ -117,6 +141,102 @@
    "imprecisao": 2,
    "erro": 2,
    "gafe": 6
+  }
+ },
+ {
+  "id": "190265462590",
+  "titulo": "Elidioe x armenchik233",
+  "data": "2026.12.20",
+  "resultado": "1-0",
+  "cor": "w",
+  "stats": {
+   "imprecisao": 3,
+   "erro": 0,
+   "gafe": 0
+  }
+ },
+ {
+  "id": "190264440424",
+  "titulo": "Hareshwar76 x Elidioe",
+  "data": "2026.12.20",
+  "resultado": "1-0",
+  "cor": "b",
+  "stats": {
+   "imprecisao": 2,
+   "erro": 0,
+   "gafe": 2
+  }
+ },
+ {
+  "id": "190263605802",
+  "titulo": "Elidioe x F-Lopez",
+  "data": "2026.12.20",
+  "resultado": "1-0",
+  "cor": "w",
+  "stats": {
+   "imprecisao": 2,
+   "erro": 0,
+   "gafe": 1
+  }
+ },
+ {
+  "id": "190263243540",
+  "titulo": "Elidioe x Krysor90",
+  "data": "2026.12.20",
+  "resultado": "0-1",
+  "cor": "w",
+  "stats": {
+   "imprecisao": 2,
+   "erro": 0,
+   "gafe": 3
+  }
+ },
+ {
+  "id": "190261724872",
+  "titulo": "LegalHeir x Elidioe",
+  "data": "2026.12.20",
+  "resultado": "0-1",
+  "cor": "b",
+  "stats": {
+   "imprecisao": 0,
+   "erro": 0,
+   "gafe": 2
+  }
+ },
+ {
+  "id": "190259990912",
+  "titulo": "ejjpng x Elidioe",
+  "data": "2026.12.20",
+  "resultado": "0-1",
+  "cor": "b",
+  "stats": {
+   "imprecisao": 3,
+   "erro": 1,
+   "gafe": 2
+  }
+ },
+ {
+  "id": "190259361088",
+  "titulo": "NOTFBI_OK x Elidioe",
+  "data": "2026.12.20",
+  "resultado": "0-1",
+  "cor": "b",
+  "stats": {
+   "imprecisao": 2,
+   "erro": 2,
+   "gafe": 2
+  }
+ },
+ {
+  "id": "190258567484",
+  "titulo": "Elidioe x TOXA_KAPTOXA",
+  "data": "2026.12.20",
+  "resultado": "0-1",
+  "cor": "w",
+  "stats": {
+   "imprecisao": 0,
+   "erro": 0,
+   "gafe": 4
   }
  },
  {
