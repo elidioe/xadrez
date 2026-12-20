@@ -124,7 +124,7 @@ function jogar(u) {
   }, 600);
 }
 function proximo() {
-  return (idx + 1 < lote.itens.length ? `<button class="pri" onclick="abrir('${lote.id}',${idx + 1})">Próximo →</button>` : `<button class="pri" onclick="lista()">Ver lista</button>`)
+  return (it.partida ? `<button onclick="partida(1)">Ver o que joguei na partida</button>` : "") + (idx + 1 < lote.itens.length ? `<button class="pri" onclick="abrir('${lote.id}',${idx + 1})">Próximo →</button>` : `<button class="pri" onclick="lista()">Ver lista</button>`)
     + `<button onclick="abrir('${lote.id}',${idx})">Refazer</button>`;
 }
 function solucao() {
@@ -134,6 +134,21 @@ function solucao() {
     seq.push(m.next ? `${m.san} (ele: ${m.resp.san})` : m.san); n = m.next;
   }
   tela(`Solução: <b>${seq.join(", ")}</b><br><br>${it.licao}`, "quase", `<button class="pri" onclick="abrir('${lote.id}',${idx})">Tentar sozinho</button>` + proximo().replace(/<button onclick="abrir[^<]*<\/button>/, ""));
+}
+function partida(k) {
+  const seq = it.partida, a = seq[k - 1], meu = it.arvore.moves[seq[0].uci];
+  const melhor = Object.values(it.arvore.moves).find(m => m.tipo == "ok");
+  no = it.arvore; sel = null; trava = true; fen = a.fen; ult = [a.uci.slice(0, 2), a.uci.slice(2, 4)];
+  const n0 = +it.fen.split(" ")[5], preto = it.cor == "b";
+  const lances = seq.map((m, i) => {
+    const pl = i + (preto ? 1 : 0), num = n0 + Math.floor(pl / 2), txt = (pl % 2 == 0 ? num + ". " : (i == 0 ? num + "... " : "")) + m.san;
+    return i == k - 1 ? `<b style="background:#4a4744;border-radius:4px;padding:0 3px">${txt}</b>` : txt;
+  }).join(" ");
+  const t = `<b>Na partida você jogou ${seq[0].san}</b>` + (meu && melhor ? ` em vez de ${melhor.san}: a avaliação foi de ${melhor.aval} para ${meu.aval}.` : ".")
+    + `<br><br>${lances}` + (it.url ? `<br><br><a href="${it.url}" target="_blank">abrir a partida no chess.com</a>` : "");
+  tela(t, "errado", (k > 1 ? `<button onclick="partida(${k - 1})">◀</button>` : "") + (k < seq.length ? `<button onclick="partida(${k + 1})">▶</button>` : "")
+    + `<button onclick="abrir('${lote.id}',${idx})">Refazer</button>`
+    + (idx + 1 < lote.itens.length ? `<button class="pri" onclick="abrir('${lote.id}',${idx + 1})">Próximo →</button>` : `<button class="pri" onclick="lista()">Ver lista</button>`));
 }
 fetch("exercicios.json?" + Date.now()).then(r => r.json()).then(d => {
   LOTES = d; const h = location.hash.slice(1).split("/");
