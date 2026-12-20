@@ -1,5 +1,125 @@
 [
  {
+  "id": "190245006860",
+  "titulo": "Elidioe x Nisqwie_5",
+  "data": "2026.12.20",
+  "resultado": "1-0",
+  "cor": "w",
+  "stats": {
+   "imprecisao": 3,
+   "erro": 2,
+   "gafe": 6
+  }
+ },
+ {
+  "id": "190150994514",
+  "titulo": "Elidioe x HeraldedEnsemble",
+  "data": "2026.12.19",
+  "resultado": "1-0",
+  "cor": "w",
+  "stats": {
+   "imprecisao": 1,
+   "erro": 0,
+   "gafe": 3
+  }
+ },
+ {
+  "id": "190141956180",
+  "titulo": "Duhovens x Elidioe",
+  "data": "2026.12.19",
+  "resultado": "1-0",
+  "cor": "b",
+  "stats": {
+   "imprecisao": 4,
+   "erro": 0,
+   "gafe": 4
+  }
+ },
+ {
+  "id": "190138695900",
+  "titulo": "Elidioe x Gold_Ares",
+  "data": "2026.12.19",
+  "resultado": "1-0",
+  "cor": "w",
+  "stats": {
+   "imprecisao": 2,
+   "erro": 1,
+   "gafe": 2
+  }
+ },
+ {
+  "id": "190138436344",
+  "titulo": "PositionalFragment x Elidioe",
+  "data": "2026.12.19",
+  "resultado": "1-0",
+  "cor": "b",
+  "stats": {
+   "imprecisao": 1,
+   "erro": 0,
+   "gafe": 1
+  }
+ },
+ {
+  "id": "190136887670",
+  "titulo": "PradipMohanty x Elidioe",
+  "data": "2026.12.19",
+  "resultado": "0-1",
+  "cor": "b",
+  "stats": {
+   "imprecisao": 0,
+   "erro": 1,
+   "gafe": 4
+  }
+ },
+ {
+  "id": "190136517144",
+  "titulo": "Elidioe x gazy35",
+  "data": "2026.12.19",
+  "resultado": "1-0",
+  "cor": "w",
+  "stats": {
+   "imprecisao": 2,
+   "erro": 0,
+   "gafe": 2
+  }
+ },
+ {
+  "id": "190135768494",
+  "titulo": "Elidioe x AlecImamura",
+  "data": "2026.12.19",
+  "resultado": "1-0",
+  "cor": "w",
+  "stats": {
+   "imprecisao": 3,
+   "erro": 0,
+   "gafe": 1
+  }
+ },
+ {
+  "id": "190097133214",
+  "titulo": "NikusGob x Elidioe",
+  "data": "2026.12.19",
+  "resultado": "1/2-1/2",
+  "cor": "b",
+  "stats": {
+   "imprecisao": 0,
+   "erro": 0,
+   "gafe": 8
+  }
+ },
+ {
+  "id": "190096380050",
+  "titulo": "Matthew0702812 x Elidioe",
+  "data": "2026.12.19",
+  "resultado": "0-1",
+  "cor": "b",
+  "stats": {
+   "imprecisao": 0,
+   "erro": 0,
+   "gafe": 0
+  }
+ },
+ {
   "id": "190099369360",
   "titulo": "Elidioe x devanandaaji51",
   "data": "2026.12.19",
