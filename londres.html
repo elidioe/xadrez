@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="darkreader-lock">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>London: o que fazer depois da formação</title>
+<style>
+  :root { color-scheme:dark; --bg:#262421; --card:#302e2b; --txt:#e8e6e3; --sub:#a09d99; --claro:#ebecd0; --escuro:#779556; --melhor:#3fa35a; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body { margin:0; background:var(--bg); color:var(--txt); font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
+  .wrap { max-width:560px; margin:0 auto; padding:10px; }
+  h1 { font-size:22px; margin:12px 4px; }
+  a { color:#8fc1ff; }
+  .item { display:block; background:var(--card); border-radius:12px; padding:14px; margin:8px 0; color:var(--txt); text-decoration:none; cursor:pointer; }
+  .item small { color:var(--sub); display:block; margin-top:3px; }
+  .dica { background:var(--card); border-radius:12px; padding:12px 14px; margin:12px 0; font-size:15px; line-height:1.5; border-left:5px solid var(--melhor); }
+  .tab { position:relative; width:100%; aspect-ratio:1; display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); grid-template-rows:repeat(8,minmax(0,1fr)); border-radius:4px; overflow:hidden; user-select:none; }
+  .cs { position:relative; }
+  .cs img { position:absolute; inset:0; width:100%; height:100%; }
+  .cs .co { position:absolute; font-size:10px; font-weight:700; opacity:.8; }
+  .cs .rk { left:2px; top:1px; } .cs .fl { right:2px; bottom:0; }
+  .ult { position:absolute; inset:0; background:rgba(255,235,60,.45); }
+  svg.set { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+  .cab { display:flex; justify-content:space-between; align-items:center; margin:8px 2px; }
+  .cab b { font-size:17px; } .cab span { color:var(--sub); font-size:14px; }
+  .msg { background:var(--card); border-radius:12px; padding:12px 14px; margin:10px 0; font-size:16px; line-height:1.5; min-height:72px; }
+  .bts { display:flex; gap:8px; }
+  button { flex:1; background:#4a4744; color:var(--txt); border:0; border-radius:10px; padding:13px 16px; font-size:16px; font-weight:600; cursor:pointer; }
+  button.pri { background:var(--melhor); }
+  button:disabled { opacity:.35; }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+const AULAS = [{"tit": "1. Dama em b3 (quando o bispo dele sai)", "sub": "O peão de b7 fica sem defesa, mas cuidado com a armadilha", "passos": [{"fen": "rn1qkb1r/ppp1pppp/5n2/3p1b2/3P1B2/4P3/PPP2PPP/RN1QKBNR w KQkq - 1 4", "ult": ["c8", "f5"], "txt": "O bispo de c8 dele saiu pra f5. Agora o peão de b7 não tem mais quem o defenda. Esse é o sinal para pensar em Db3.", "setas": [], "circ": ["b7", "f5"]}, {"fen": "rn1qkb1r/ppp2ppp/4pn2/3p1b2/2PP1B2/4P3/PP3PPP/RN1QKBNR w KQkq - 0 5", "ult": ["e7", "e6"], "txt": "Primeiro c4: abre a diagonal pra dama e pressiona d5.", "setas": ["c4d5"], "circ": []}, {"fen": "rn1qkb1r/ppp2ppp/4pn2/3p1b2/2PP1B2/1Q2P3/PP3PPP/RN2KBNR b KQkq - 1 5", "ult": ["d1", "b3"], "txt": "<b>Db3!</b> A dama ataca b7. Ele precisa resolver esse problema agora.", "setas": ["b3b7", "c4d5"], "circ": ["b7"]}, {"fen": "r2qkb1r/ppp2ppp/2n1pn2/3p1b2/2PP1B2/1Q2P3/PP3PPP/RN2KBNR w KQkq - 2 6", "ult": ["b8", "c6"], "txt": "Ele joga Cc6 e deixa b7 \"de graça\". Parece presente... é isca.", "setas": [], "circ": ["b7"]}, {"fen": "r2qkb1r/pQp2ppp/2n1pn2/3p1b2/2PP1B2/4P3/PP3PPP/RN2KBNR b KQkq - 0 6", "ult": ["b3", "b7"], "txt": "Se você come o peão...", "setas": [], "circ": []}, {"fen": "r2qkb1r/pQp2ppp/4pn2/3p1b2/1nPP1B2/4P3/PP3PPP/RN2KBNR w KQkq - 1 7", "ult": ["c6", "b4"], "txt": "<b>Cb4!</b> Ameaça Cc2+ garfando rei e torre, e depois Tb8 expulsa sua dama. As pretas ficam melhores (−0,9). <b>Comer b7 costuma ser armadilha.</b>", "setas": ["b4c2", "c2e1", "c2a1"], "circ": ["c2"]}, {"fen": "r2qkb1r/ppp2ppp/2n1pn2/3p1b2/2PP1B2/1QN1P3/PP3PPP/R3KBNR b KQkq - 3 6", "ult": ["b1", "c3"], "txt": "O certo: em vez de comer, <b>desenvolva</b> (Cc3). A dama em b3 continua incomodando: ele não pode tirar o cavalo de c6 nem esquecer b7. Use Db3 para <b>pressionar</b>, não para caçar peão.", "setas": ["b3b7", "c3d5"], "circ": []}]}, {"tit": "2. Ataque no rei (ele rocou pequeno)", "sub": "Ce5, Df3-h3 e mira no h7", "passos": [{"fen": "r1bq1rk1/p3bppp/1pn1pn2/2pp4/3P1B2/2PBPN2/PP1N1PPP/R2Q1RK1 w - - 0 9", "ult": ["b7", "b6"], "txt": "Formação pronta e ele rocou pequeno, com o jogo fechado. Seu bispo de d3 já aponta para h7. O alvo é ali.", "setas": ["d3h7"], "circ": ["h7"]}, {"fen": "r1bq1rk1/p3bppp/1pn1pn2/2ppN3/3P1B2/2PBP3/PP1N1PPP/R2Q1RK1 b - - 1 9", "ult": ["f3", "e5"], "txt": "<b>Ce5</b>: cavalo forte no centro e a dama ganha caminho para o lado do rei. (Com o bispo em f4, o peão f não avança. Quem ataca é a dama.)", "setas": [], "circ": ["e5"]}, {"fen": "r2q1rk1/pb2bppp/1pn1pn2/2ppN3/3P1B2/2PBPQ2/PP1N1PPP/R4RK1 b - - 3 10", "ult": ["d1", "f3"], "txt": "<b>Df3</b>, rumo a h3.", "setas": ["f3h3"], "circ": []}, {"fen": "r2q1rk1/pb2bppp/1p2pn2/2ppP3/5B2/2PBPQ2/PP1N1PPP/R4RK1 b - - 0 11", "ult": ["d4", "e5"], "txt": "Ele trocou em e5. <b>Retome com o peão</b>: o peão de e5 ataca o cavalo de f6, o único defensor de h7.", "setas": ["e5f6"], "circ": ["f6"]}, {"fen": "r2q1rk1/pb1nbppp/1p2p3/2ppP3/5B2/2PBPQ2/PP1N1PPP/R4RK1 w - - 1 12", "ult": ["f6", "d7"], "txt": "O cavalo teve que sair. Agora h7 só é defendido pelo rei.", "setas": [], "circ": ["h7"]}, {"fen": "r2q1rk1/pb1nbppp/1p2p3/2ppP3/5B2/2PBP2Q/PP1N1PPP/R4RK1 b - - 2 12", "ult": ["f3", "h3"], "txt": "<b>Dh3!</b> Dama e bispo miram h7: a ameaça é <b>Dxh7 mate</b>.", "setas": ["h3h7", "d3h7"], "circ": ["h7"]}, {"fen": "r2q1rk1/pb1nbp1p/1p2p1p1/2ppP3/5B2/2PBP2Q/PP1N1PPP/R4RK1 w - - 0 13", "ult": ["g7", "g6"], "txt": "Ele é obrigado a fechar com g6 (ou h6), e o rei fica enfraquecido. Você está bem melhor (+1,5). Próximos passos: Cf3, Bh6, torres para o centro.", "setas": [], "circ": ["g6"]}]}, {"tit": "3. Romper com e4 (ele está parado)", "sub": "Quando ele não ataca nada, abra o centro", "passos": [{"fen": "r1bq1rk1/1p1nbppp/p1p1pn2/3p4/3P1B2/3BPN1P/PPPNQPP1/R4RK1 b - - 1 9", "ult": ["d1", "e2"], "txt": "Ele está passivo: c6 e a6, sem ...c5 e sem atacar seu centro. Quando é assim, o plano é <b>e4</b>. A Dama em e2 e o Cd2 preparam isso.", "setas": ["e2e4", "d2e4"], "circ": ["e4"]}, {"fen": "r1bq1rk1/3nbppp/p1p1pn2/1p1p4/3P1B2/3BPN1P/PPPNQPP1/R4RK1 w - - 0 10", "ult": ["b7", "b5"], "txt": "Ele segue com jogo lento no lado da dama.", "setas": [], "circ": []}, {"fen": "r1bq1rk1/3nbppp/p1p1pn2/1p1p4/3PPB2/3B1N1P/PPPNQPP1/R4RK1 b - - 0 10", "ult": ["e3", "e4"], "txt": "<b>e4!</b> Rompe o centro e suas peças ganham espaço.", "setas": [], "circ": ["e4"]}, {"fen": "r1bq1rk1/3nbppp/p1p1p3/1p6/3PBB2/5N1P/PPP1QPP1/R4RK1 b - - 0 12", "ult": ["d3", "e4"], "txt": "Depois das trocas, seu bispo fica forte no centro e o bispo de c8 dele segue preso atrás de e6. Você está melhor (+0,8).", "setas": ["e4h7"], "circ": ["c8"]}]}];
+const app = document.getElementById("app");
+let aula, i;
+function grade(fen) {
+  const g = {}, rows = fen.split(" ")[0].split("/");
+  rows.forEach((row, r) => { let c = 0; for (const ch of row) { if (/\d/.test(ch)) c += +ch; else { g["abcdefgh"[c] + (8 - r)] = ch; c++; } } });
+  return g;
+}
+function xy(s) { return [s.charCodeAt(0) - 97 + .5, 8 - +s[1] + .5]; }
+function lista() {
+  history.replaceState(null, "", location.pathname);
+  app.innerHTML = `<div class="cab"><a href="index.html">← partidas</a></div><h1>♟️ London: e depois da formação?</h1>
+  <div class="dica">Formação pronta (d4, Bf4, e3, Cf3, c3, Bd3, Cd2, roque). Olhe o que <b>ele</b> fez:<br>
+  • Bispo de c8 dele saiu → <b>Db3</b><br>• Ele rocou pequeno e fechou → <b>Ce5 + Df3-h3</b><br>• Ele está parado → <b>e4</b></div>` +
+  AULAS.map((a, k) => `<div class="item" onclick="abrir(${k},0)"><b>${a.tit}</b><small>${a.sub} · ${a.passos.length} passos</small></div>`).join("");
+}
+function abrir(k, p) { aula = k; i = p; history.replaceState(null, "", "#" + k + "/" + p); tela(); }
+function tela() {
+  const a = AULAS[aula], ps = a.passos[i], g = grade(ps.fen);
+  let h = "";
+  for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+    const rk = 8 - r, s = "abcdefgh"[c] + rk, p = g[s];
+    h += `<div class="cs" style="background:var(--${(c + rk) % 2 ? "claro" : "escuro"})">`;
+    if (ps.ult && ps.ult.includes(s)) h += `<div class="ult"></div>`;
+    if (c == 0) h += `<span class="co rk" style="color:var(--${(c + rk) % 2 ? "escuro" : "claro"})">${rk}</span>`;
+    if (r == 7) h += `<span class="co fl" style="color:var(--${(c + rk) % 2 ? "escuro" : "claro"})">${"abcdefgh"[c]}</span>`;
+    if (p) h += `<img src="pecas/${p === p.toUpperCase() ? "w" : "b"}${p.toUpperCase()}.svg" alt="">`;
+    h += `</div>`;
+  }
+  let sv = `<svg class="set" viewBox="0 0 8 8"><defs><marker id="pt" markerWidth="3" markerHeight="3" refX="1.6" refY="1.5" orient="auto"><path d="M0,0 L3,1.5 L0,3 z" fill="rgba(255,140,0,.9)"/></marker></defs>`;
+  for (const s of ps.circ) { const [x, y] = xy(s); sv += `<circle cx="${x}" cy="${y}" r=".44" fill="none" stroke="rgba(230,40,40,.85)" stroke-width=".08"/>`; }
+  for (const t of ps.setas) {
+    const [x1, y1] = xy(t.slice(0, 2)), [x2, y2] = xy(t.slice(2, 4)), d = Math.hypot(x2 - x1, y2 - y1), k = (d - .45) / d;
+    sv += `<line x1="${x1}" y1="${y1}" x2="${x1 + (x2 - x1) * k}" y2="${y1 + (y2 - y1) * k}" stroke="rgba(255,140,0,.85)" stroke-width=".16" stroke-linecap="round" marker-end="url(#pt)"/>`;
+  }
+  sv += `</svg>`;
+  app.innerHTML = `<div class="cab"><b>${a.tit}</b><a href="#" onclick="lista();return false">aulas</a></div>
+    <div class="cab"><span>Passo ${i + 1} de ${a.passos.length} · você de brancas</span></div>
+    <div class="tab">${h}${sv}</div><div class="msg">${ps.txt}</div>
+    <div class="bts"><button onclick="abrir(aula,i-1)" ${i == 0 ? "disabled" : ""}>◀ Voltar</button>
+    ${i < a.passos.length - 1 ? `<button class="pri" onclick="abrir(aula,i+1)">Próximo ▶</button>` : aula < AULAS.length - 1 ? `<button class="pri" onclick="abrir(aula+1,0)">Próxima aula ▶</button>` : `<button class="pri" onclick="lista()">Fim ✓</button>`}</div>`;
+}
+const m = location.hash.match(/^#(\d+)\/(\d+)$/);
+if (m && AULAS[+m[1]] && AULAS[+m[1]].passos[+m[2]]) abrir(+m[1], +m[2]); else lista();
+</script>
+</body>
+</html>

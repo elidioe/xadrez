@@ -1,5 +1,41 @@
 [
  {
+  "id": "190290874106",
+  "titulo": "loserartis x Elidioe",
+  "data": "2026.12.21",
+  "resultado": "0-1",
+  "cor": "b",
+  "stats": {
+   "imprecisao": 1,
+   "erro": 2,
+   "gafe": 1
+  }
+ },
+ {
+  "id": "190290278944",
+  "titulo": "MazenKhaterr x Elidioe",
+  "data": "2026.12.21",
+  "resultado": "0-1",
+  "cor": "b",
+  "stats": {
+   "imprecisao": 1,
+   "erro": 0,
+   "gafe": 3
+  }
+ },
+ {
+  "id": "190288418756",
+  "titulo": "Elidioe x DoubleCentury33",
+  "data": "2026.12.20",
+  "resultado": "1-0",
+  "cor": "w",
+  "stats": {
+   "imprecisao": 1,
+   "erro": 0,
+   "gafe": 13
+  }
+ },
+ {
   "id": "190282122390",
   "titulo": "Elidioe x atatimpro",
   "data": "2026.12.20",
@@ -240,6 +276,66 @@
   }
  },
  {
+  "id": "190256083098",
+  "titulo": "Elidioe x uglyphysicslover",
+  "data": "2026.12.20",
+  "resultado": "0-1",
+  "cor": "w",
+  "stats": {
+   "imprecisao": 4,
+   "erro": 3,
+   "gafe": 3
+  }
+ },
+ {
+  "id": "190254087776",
+  "titulo": "Elidioe x Eydissino",
+  "data": "2026.12.20",
+  "resultado": "0-1",
+  "cor": "w",
+  "stats": {
+   "imprecisao": 0,
+   "erro": 0,
+   "gafe": 5
+  }
+ },
+ {
+  "id": "190253101970",
+  "titulo": "Fantasmon202418 x Elidioe",
+  "data": "2026.12.20",
+  "resultado": "1-0",
+  "cor": "b",
+  "stats": {
+   "imprecisao": 2,
+   "erro": 0,
+   "gafe": 1
+  }
+ },
+ {
+  "id": "190252352856",
+  "titulo": "FlavorfulMall8 x Elidioe",
+  "data": "2026.12.20",
+  "resultado": "1-0",
+  "cor": "b",
+  "stats": {
+   "imprecisao": 3,
+   "erro": 0,
+   "gafe": 3
+  }
+ },
+ {
+  "id": "190250258426",
+  "titulo": "Elidioe x Vie-Na-Player",
+  "data": "2026.12.20",
+  "resultado": "1-0",
+  "cor": "w",
+  "stats": {
+   "imprecisao": 8,
+   "erro": 4,
+   "gafe": 4
+  }
+ },
+ {
   "id": "190245006860",
   "titulo": "Elidioe x Nisqwie_5",
   "data": "2026.12.20",
@@ -249,6 +345,30 @@
    "imprecisao": 3,
    "erro": 2,
    "gafe": 6
+  }
+ },
+ {
+  "id": "190243889548",
+  "titulo": "NKR_444 x Elidioe",
+  "data": "2026.12.20",
+  "resultado": "0-1",
+  "cor": "b",
+  "stats": {
+   "imprecisao": 4,
+   "erro": 2,
+   "gafe": 3
+  }
+ },
+ {
+  "id": "190243763298",
+  "titulo": "Shcno x Elidioe",
+  "data": "2026.12.20",
+  "resultado": "1-0",
+  "cor": "b",
+  "stats": {
+   "imprecisao": 0,
+   "erro": 0,
+   "gafe": 1
   }
  },
  {

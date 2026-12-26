@@ -67,7 +67,7 @@ async function rota() {
   if (id) { if (!J || J.id !== id) await abrir(id); if (lance) ir(+lance); return; }
   J = null;
   const lista = await (await fetch("partidas.json?" + Date.now())).json();
-  app.innerHTML = `<h1>♟️ Minhas partidas</h1><a class="item" href="exercicios.html"><b>🧩 Exercícios com os meus erros</b><small>Resolva no tabuleiro as posições em que errei</small></a>` + lista.map(p => `
+  app.innerHTML = `<h1>♟️ Minhas partidas</h1><a class="item" href="exercicios.html"><b>🧩 Exercícios com os meus erros</b><small>Resolva no tabuleiro as posições em que errei</small></a><a class="item" href="londres.html"><b>📘 London: e depois da formação?</b><small>Os 3 planos de ataque, passo a passo</small></a>` + lista.map(p => `
     <a class="item" href="#${esc(p.id)}"><b>${esc(p.titulo)}</b>
     <small>${esc(p.data)} · ${esc(p.resultado)} · você de ${p.cor === "b" ? "pretas" : "brancas"}</small>
     <small>${["gafe","erro","imprecisao"].map(t => `<span class="sel s-${t}">${ICONE[t]} ${p.stats[t]}</span>`).join("")}</small></a>`).join("");
